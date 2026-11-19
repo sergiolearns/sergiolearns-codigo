@@ -1,0 +1,56 @@
+/* SergioLearns — simulador Tabla de verdad (MD, v96). Sobre ag.css (tarjeta D, m1-*, gj-*). */
+.tv-board{min-width:0;background:var(--d-paper);border:1px solid var(--d-ln2);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
+.tv-op{flex-wrap:wrap}
+.tv-op b{font:600 16px JetBrains Mono,monospace;color:var(--d-tx);overflow-wrap:anywhere}
+.tv-vs{font:700 16px JetBrains Mono,monospace;color:var(--d-mu)}
+.tv-tw{overflow-x:auto;max-width:100%;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
+.tv-t{border-collapse:separate;border-spacing:0;margin:0 auto;font:600 14px JetBrains Mono,monospace;color:var(--d-tx);background:var(--d-card);border:1px solid var(--d-ln);border-radius:12px;overflow:hidden}
+.tv-t th,.tv-t td{padding:7px 12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--d-ln);margin:0}
+.tv-t tbody tr:last-child td{border-bottom:0}
+.tv-t th{background:rgba(15,110,100,.10);color:#0f6e64;font-weight:700;font-size:13.5px}
+.slk--d:not(.is-light) .tv-t th{background:rgba(94,200,184,.12);color:#7fd8c8}
+.tv-t th.tv-v{min-width:26px}
+.tv-t th.is-pend{color:var(--d-mu);opacity:.55}
+.tv-t td.is-pend{color:var(--d-mu);opacity:.4}
+.tv-t td.tv-cv{color:var(--d-mu)}
+.tv-t td.is-v{color:#16794b}
+.tv-t td.is-f{color:#c2362b}
+.slk--d:not(.is-light) .tv-t td.is-v{color:#5fd39a}
+.slk--d:not(.is-light) .tv-t td.is-f{color:#ff8f7a}
+.tv-t td.tv-cv.is-v,.tv-t td.tv-cv.is-f{color:var(--d-mu)}
+.tv-t th.tv-v+th:not(.tv-v),.tv-t td.tv-cv+td:not(.tv-cv){border-left:2px solid var(--d-ln)}
+.tv-t th.is-now,.tv-t td.is-now{background:rgba(255,107,74,.13)}
+.tv-t th.is-last{box-shadow:inset 0 -2px 0 #ff6b4a}
+.tv-t tr.is-row td{background:rgba(124,108,240,.13)}
+.tv-t tr.is-row td:first-child{box-shadow:inset 3px 0 0 var(--d-vio)}
+.tv-t tr.is-diff td.is-a,.tv-t tr.is-diff td.is-b{background:rgba(255,107,74,.18);outline:1.5px solid #ff6b4a;outline-offset:-3px;border-radius:6px}
+.tv-t th.is-a{color:var(--d-vio)}
+.tv-t th.is-b{color:#c94a2e}
+.tv-side{display:flex;flex-direction:column;gap:10px}
+.tv-side:empty{display:none}
+.tv-kind,.tv-verd{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:0;padding:10px 14px;border-radius:12px;border:1px solid var(--d-ln);background:var(--d-card);font:500 14px Inter,sans-serif;color:var(--d-mu)}
+.tv-kind b{font:700 15px Space Grotesk,Inter,sans-serif}
+.tv-kind.is-taut b{color:#16794b}.tv-kind.is-contra b{color:#c2362b}.tv-kind.is-cont b{color:var(--d-vio)}
+.slk--d:not(.is-light) .tv-kind.is-taut b{color:#5fd39a}.slk--d:not(.is-light) .tv-kind.is-contra b{color:#ff8f7a}
+.tv-verd{align-items:center;font-weight:600;color:var(--d-tx)}
+.tv-verd.is-eq{border-color:#16794b}.tv-verd.is-eq svg{color:#16794b}
+.tv-verd.is-neq{border-color:#ff6b4a}.tv-verd.is-neq svg{color:#ff6b4a}
+.tv-nf{padding:10px 14px;border-radius:12px;border:1px dashed var(--d-ln2);background:var(--d-card)}
+.tv-nf__k{margin:0 0 6px;font:600 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--d-mu)}
+.tv-nf code{display:block;font:500 13.5px JetBrains Mono,monospace;color:var(--d-tx);white-space:normal;overflow-wrap:anywhere;background:none;padding:0}
+.tv-ins{display:flex;flex-direction:column;gap:10px}
+.tv-in{display:flex;flex-direction:column;gap:5px}
+.tv-in span{font:600 12px Inter,sans-serif;color:var(--d-mu)}
+.tv-in input{box-sizing:border-box;width:100%;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid var(--d-ln);background:var(--d-card);color:var(--d-tx);font:500 15px JetBrains Mono,monospace;margin:0}
+.tv-in input:focus{outline:2px solid var(--d-vio);outline-offset:0;border-color:transparent}
+.tv-keys button{flex:0 0 auto;min-width:38px;font-size:15px}
+@media (max-width:640px){
+  .tv-board{padding:12px 10px}
+  .tv-t th,.tv-t td{padding:6px 8px;font-size:13px}
+  .tv-op b{font-size:14px}
+}
+/* la tabla de la web (entry-content) pone los th en mayúsculas, Inter y 11 px: aquí mandan los del simulador */
+.sl-sim .tv-t th,.sl-sim .tv-t td{text-transform:none;letter-spacing:0;font-family:JetBrains Mono,monospace;line-height:1.35}
+.sl-sim .tv-t th{font-size:13.5px;font-weight:700}
+.sl-sim .tv-t td{font-size:14px;font-weight:600}
+@media(max-width:640px){.sl-sim .tv-t th,.sl-sim .tv-t td{font-size:13px}}

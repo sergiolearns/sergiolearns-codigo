@@ -47,6 +47,9 @@
   var NAMES = { a: 'Escaleritas', b: 'Mesa y López', c: 'Santa Catalina', d: 'San Telmo', e: 'Siete Palmas', f: 'Tamaraceite', g: ['Campus de Tafira', 'Tafira campus'] };
   function S(o) { return o; }
   /* ------------------------------------------------ pasos automáticos (lecciones y modo libre) */
+  // El código de la franja de Python, con los nombres en inglés en la versión EN (como en los artículos).
+  var PYEN = [['coste', 'cost'], ['abiertos', 'open_v'], ['camino', 'path'], ['aristas', 'edges'], ['arbol', 'tree'], ['salen', 'leaving'], ['vecinos', 'neighbours']];
+  function py(c, en) { if (!en || !c) return c; PYEN.forEach(function (p) { c = c.replace(new RegExp('\\b' + p[0] + '\\b', 'g'), p[1]); }); return c; }
   function nf(x, en) { return String(x).replace('.', en ? '.' : ','); }
   function autoSteps(g, alg, src, dst) {
     var E = g.E, steps = [], tx = function (es, en) { return [es, en]; };
@@ -124,6 +127,7 @@
   /* ------------------------------------------------ montaje */
   function mount(el) {
     var lang = el.getAttribute('data-lang') === 'en' ? 'en' : 'es', t = TX[lang], li = lang === 'en' ? 1 : 0, en = li === 1;
+    if (en && !LES._py) { LES._py = 1; LES.forEach(function (l) { l.steps.forEach(function (x) { x.code = py(x.code, true); }); }); }
     var UI = K.mount(el, { sim: 'cm', title: t.title, d: true }), q = UI.q;
     var ED = { alg: 'dij', g: 'gua', txt: X.text(GR.gua.E), P: null, src: 'a', dst: 'g' };
     var main = '<div class="gj-edw cm-edw" hidden><div class="gj-edl">'
@@ -243,17 +247,17 @@
       if (!st) return null;
       var parts = [], tip;
       if (st.alg === 'dij') {
-        parts.push({ c: 'u = min(abiertos, key=lambda v: (coste[v], v))', d: esc(en ? 'The vertex processed is the non-closed one with the lowest cost in the WHOLE table; on a tie, alphabetical order.' : 'Se procesa el no cerrado con menor coste de TODA la tabla; si empatan, el primero en orden alfabético.') });
-        parts.push({ c: 'if coste[u] + w < coste[v]', d: esc(en ? 'A neighbour is only updated if the new cost is strictly lower: with the same cost, the jump vertex stays.' : 'Un vecino solo se actualiza si el coste nuevo es estrictamente menor: con el mismo coste, el vértice de salto se queda.') });
-        parts.push({ c: '"*"  "-"  "7,a"', d: esc(en ? 'In the table: * from the step after a vertex is processed, - while it cannot be reached, and cost,vertex otherwise.' : 'En la tabla: * desde el paso siguiente al que se procesa, - mientras no se llega, y coste,vértice en los demás.') });
+        parts.push({ c: py('u = min(abiertos, key=lambda v: (coste[v], v))', en), d: esc(en ? 'The vertex processed is the non-closed one with the lowest cost in the WHOLE table; on a tie, alphabetical order.' : 'Se procesa el no cerrado con menor coste de TODA la tabla; si empatan, el primero en orden alfabético.') });
+        parts.push({ c: py('if coste[u] + w < coste[v]', en), d: esc(en ? 'A neighbour is only updated if the new cost is strictly lower: with the same cost, the jump vertex stays.' : 'Un vecino solo se actualiza si el coste nuevo es estrictamente menor: con el mismo coste, el vértice de salto se queda.') });
+        parts.push({ c: py('"*"  "-"  "7,a"', en), d: esc(en ? 'In the table: * from the step after a vertex is processed, - while it cannot be reached, and cost,vertex otherwise.' : 'En la tabla: * desde el paso siguiente al que se procesa, - mientras no se llega, y coste,vértice en los demás.') });
         tip = esc(en ? 'In the exam, extra steps are left blank and the path is read from the destination\'s row.' : 'En el examen, los pasos de más se dejan en blanco y el camino se lee desde la fila del destino.');
       } else if (st.alg === 'kru') {
-        parts.push({ c: 'aristas.sort(key=lambda e: e[2])', d: esc(en ? 'All the edges, from lightest to heaviest.' : 'Todas las aristas, de menor a mayor peso.') });
-        parts.push({ c: 'find(u) != find(v)', d: esc(en ? 'An edge goes in if its ends are in different pieces; if they are already connected, it would close a cycle.' : 'Una arista entra si sus extremos están en trozos distintos; si ya están conectados, cerraría un ciclo.') });
+        parts.push({ c: py('aristas.sort(key=lambda e: e[2])', en), d: esc(en ? 'All the edges, from lightest to heaviest.' : 'Todas las aristas, de menor a mayor peso.') });
+        parts.push({ c: py('find(u) != find(v)', en), d: esc(en ? 'An edge goes in if its ends are in different pieces; if they are already connected, it would close a cycle.' : 'Una arista entra si sus extremos están en trozos distintos; si ya están conectados, cerraría un ciclo.') });
         tip = esc(en ? 'A spanning tree with n vertices has n − 1 edges: stop when you have them.' : 'Un árbol generador con n vértices tiene n − 1 aristas: para cuando las tengas.');
       } else {
-        parts.push({ c: 'salen = [(u, v, w) for u in arbol for v in vecinos[u] if v not in arbol]', d: esc(en ? 'The candidates are the edges with one end in the tree and the other outside.' : 'Las candidatas son las aristas con un extremo en el árbol y el otro fuera.') });
-        parts.push({ c: 'min(salen, key=lambda e: e[2])', d: esc(en ? 'The cheapest one goes in, together with its new vertex.' : 'Entra la más barata, con su vértice nuevo.') });
+        parts.push({ c: py('salen = [(u, v, w) for u in arbol for v in vecinos[u] if v not in arbol]', en), d: esc(en ? 'The candidates are the edges with one end in the tree and the other outside.' : 'Las candidatas son las aristas con un extremo en el árbol y el otro fuera.') });
+        parts.push({ c: py('min(salen, key=lambda e: e[2])', en), d: esc(en ? 'The cheapest one goes in, together with its new vertex.' : 'Entra la más barata, con su vértice nuevo.') });
         tip = esc(en ? 'Prim and Kruskal give the same total weight; the tree can only change if there are ties.' : 'Prim y Kruskal dan el mismo peso total; el árbol solo puede cambiar si hay empates.');
       }
       return { code: st.code || '', lead: esc(st.s ? st.s[li] : ''), parts: parts, tip: tip };
@@ -310,7 +314,7 @@
       FREEG = { E: p.E, P: base ? base.P : null };
       if (!base) { ED.g = 'tuya'; var V = X.verts(p.E), cp = X.circle(V, W, H), P = {}; V.forEach(function (v) { P[v] = keepPos && oldP && oldP[v] ? oldP[v] : (oldP && oldP[v]) || cp[v]; }); FREEG.P = P; }
       edDraw(); POS = null;
-      var steps = autoSteps(FREEG, ED.alg, ED.src, ED.alg === 'dij' ? ED.dst : null);
+      var steps = autoSteps(FREEG, ED.alg, ED.src, ED.alg === 'dij' ? ED.dst : null); steps.forEach(function (x) { x.code = py(x.code, en); });
       var les = { k: 'tuya', g: 'pen', n: [TX.es.yoursN, TX.en.yoursN], d: [TX.es.yoursD, TX.en.yoursD], steps: steps };
       var i = LES.findIndex(function (l) { return l.k === 'tuya'; }); if (i >= 0) LES[i] = les; else LES.push(les);
       C.load('tuya'); return true;
