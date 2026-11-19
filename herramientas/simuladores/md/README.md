@@ -43,3 +43,17 @@ Un autómata finito lee una cadena símbolo a símbolo: el estado activo de un A
 | `af.css` | Estilos propios (la base es `../ag/ag.css` y el kit `../comun/kit2.css`) |
 | `test-af.js` | Pruebas del motor: `node test-af.js` (25 comprobaciones) |
 | `build-98.py` | Monta el fragmento PHP: `python3 build-98.py salida.php [--publico] [--ids t6t,t6p,t6e]` (shortcode `[sl_sim_af]`) |
+
+## Árboles (v99, 19 nov 2026)
+
+Página: https://sergiolearns.com/laboratorio/simuladores/arboles/ · https://sergiolearns.com/en/lab/simulators/trees/
+
+Un árbol dibujado vértice a vértice: los recorridos en preorden, inorden y postorden con el orden de visita, el árbol binario de búsqueda de las inscripciones del torneo, el árbol de una expresión con sus notaciones prefija, infija y postfija y la evaluación de la postfija con una pila, el código de Huffman de los avisos de la app unión a unión y la decodificación bajando por el árbol. Kit v2 en diseño D: lecciones (los ejemplos de la teoría del tema 5), tu árbol en modo libre (un árbol como `a(b(e,f),c)`, una expresión con valores, una lista para el ABB o unas frecuencias con bits para decodificar) y «Ponte a prueba» (tema 5).
+
+| Archivo | Qué es |
+|---|---|
+| `engine-ar.js` | Motor (`window.SLAR`): lee un árbol escrito con paréntesis (los huecos, como `a(,c)`, marcan el hijo izquierdo vacío), los tres recorridos (inorden de los apuntes: primer hijo, raíz, resto), la colocación por inorden, expresiones a árbol (shunting-yard) con sus tres notaciones y la pila, el ABB con el camino de comparaciones, Huffman (el mayor a la izquierda, como en las transparencias) y la decodificación |
+| `ui-ar.js` | Lecciones, modo libre y niveles de «Ponte a prueba» (usa `comun-md.js`, `window.SLMD`) |
+| `ar.css` | Estilos propios (la base es `../ag/ag.css` y el kit `../comun/kit2.css`) |
+| `test-ar.js` | Pruebas del motor: `node test-ar.js` (34 comprobaciones, con los resultados de la teoría del tema 5) |
+| `build-99.py` | Monta el fragmento PHP: `python3 build-99.py salida.php [--publico] [--ids t5t,t5p,t5e] [--en …]` (shortcode `[sl_sim_ar]`) |

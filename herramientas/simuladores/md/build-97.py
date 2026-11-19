@@ -1,6 +1,8 @@
 """Monta el fragmento «SergioLearns — simulador Caminos mínimos de MD» (v97) con el JS y el CSS minificados (esbuild).
 Uso: python3 build-97.py salida.php [--publico]
 Los enlaces de «Sigue aprendiendo» buscan las entradas del tema 4 (Teoría de grafos) por su slug, así que no hace falta rehacerlo al publicarlas.
+Desde el 19 nov 2026 (aplicado, --publico) es la parte 106 del módulo 89: la salida se pega dentro de
+$GLOBALS['sl_partes'][106] = [ 'front' => false, 'f' => function () { … } ]; en lugar de un fragmento suelto.
 El kit v2 (../comun/kit2.js) va dentro; las tarjetas de código salen de comun-md.js y los estilos base de ../ag/ag.css."""
 import subprocess, sys, os
 H = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +18,7 @@ for v in (JS, CSS):
 pub = 'true' if '--publico' in sys.argv else 'false'
 q = lambda x: "'" + x.replace('\\', '\\\\').replace("'", "\\'") + "'"
 INFO = [
-    ('caminos-minimos', 'shortest-paths', 'cm', ('caminos-minimos', 'shortest-paths'), 'Python · heapq', 'md',
+    ('caminos-minimos', 'shortest-paths', 'cm', ('caminos-minimos', 'shortest-paths'), 'Python · heapq', 'caminos',
      ('Caminos mínimos y árbol generador', 'Shortest paths and spanning trees'),
      ('Dijkstra paso a paso con la tabla del examen («coste,vértice», «-» y «*»), tu tabla comparada casilla a casilla, y Kruskal y Prim para el árbol generador mínimo', 'Dijkstra step by step with the exam table («cost,vertex», «-» and «*»), your own table checked cell by cell, and Kruskal and Prim for the minimum spanning tree'),
      ('--guaguas escaleritas-tafira', '--buses escaleritas-tafira'),

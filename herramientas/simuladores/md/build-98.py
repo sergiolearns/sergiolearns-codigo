@@ -21,7 +21,7 @@ if '--en' in sys.argv:
     enids = [int(x) for x in sys.argv[sys.argv.index("--en") + 1].split(",")]
 q = lambda x: "'" + x.replace('\\', '\\\\').replace("'", "\\'") + "'"
 INFO = [
-    ('automatas', 'automata', 'af', ('automata', 'automaton'), 'Python · AFD/AFND', 'md',
+    ('automatas', 'automata', 'af', ('automata', 'automaton'), 'Python · AFD/AFND', 'automata',
      ('Autómatas', 'Automata'),
      ('Un autómata finito lee una cadena símbolo a símbolo: el estado activo de un AFD, el conjunto de activos de un AFND con su λ-cierre, la construcción por subconjuntos y de una expresión regular a su autómata', 'A finite automaton reads a string symbol by symbol: the active state of a DFA, the set of active states of an NFA with its λ-closure, the subset construction and from a regular expression to its automaton'),
      ('--cadena 101', '--string 101'),
