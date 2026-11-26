@@ -1,0 +1,16 @@
+/* SergioLearns — simulador «Metropolis paso a paso» (v107). Va detrás de me1.css (misma base, clases m1-*). */
+.sl-sim[data-sim=mh] .m1-plot .mh-bar{fill:var(--d-vio);fill-opacity:.38}
+.sl-sim[data-sim=mh] .m1-plot .mh-trace{fill:none;stroke:var(--d-vio);stroke-width:1.5;stroke-linejoin:round}
+.sl-sim[data-sim=mh] .m1-plot .mh-jump{fill:none;stroke-width:2;stroke-linecap:round}
+.sl-sim[data-sim=mh] .m1-plot .mh-jump.is-ok,.sl-sim[data-sim=mh] .m1-plot .mh-prop.is-ok{stroke:#16794b}
+.sl-sim[data-sim=mh] .m1-plot .mh-jump.is-no,.sl-sim[data-sim=mh] .m1-plot .mh-prop.is-no{stroke:#ff6b4a}
+.sl-sim[data-sim=mh] .m1-plot .mh-jump.is-no{stroke-dasharray:5 4}
+.sl-sim[data-sim=mh] .m1-plot .mh-prop{stroke-width:2.4;fill:var(--d-card)}
+.sl-sim[data-sim=mh] .m1-plot .mh-prop.is-ok{fill:#16794b}
+.sl-sim[data-sim=mh] .mh-stats small{font:500 12px Inter,sans-serif;color:var(--d-mu)}
+.sl-sim[data-sim=mh] .mh-ok{color:#16794b}
+.sl-sim[data-sim=mh] .mh-no{color:#c94a2e}
+.sl-sim[data-sim=mh]:not(.is-light) .mh-ok{color:#5fd39a}
+.sl-sim[data-sim=mh]:not(.is-light) .mh-no{color:#ff9b80}
+.sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-jump.is-ok,.sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-prop.is-ok{stroke:#5fd39a}
+.sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-prop.is-ok{fill:#5fd39a}
