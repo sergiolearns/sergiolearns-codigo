@@ -22,7 +22,7 @@ Shortcode `[sl_sim_mh]`. Páginas: `/laboratorio/simuladores/metropolis-paso-a-p
 
 ```
 node test-pp.js casos-pp.json
-python3 build-104.py salida.php --ids 8339,8342,8510,8513,8455 --en 8343,8349,8514,8520,8463 [--ico nombre] [--publico]
+python3 build-104.py salida.php --ids 8339,8342,8510,8513,8455 --en 8343,8349,8514,8520,8463 --publico      # icono `priori` (opción A); publicado el 26 nov 2026 (fragmento 112)
 ```
 
 Shortcode `[sl_sim_pp]`. Páginas: `/laboratorio/simuladores/de-la-priori-a-la-posteriori/` · `/en/lab/simulators/prior-to-posterior/`.

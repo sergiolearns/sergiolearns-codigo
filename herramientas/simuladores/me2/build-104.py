@@ -15,7 +15,7 @@ for v in (JS, CSS):
         assert bad not in v
 pub = 'true' if '--publico' in sys.argv else 'false'
 ids, enids = [0] * 5, []
-ICO = sys.argv[sys.argv.index('--ico') + 1] if '--ico' in sys.argv else 'sigma'
+ICO = sys.argv[sys.argv.index('--ico') + 1] if '--ico' in sys.argv else 'priori'
 if '--ids' in sys.argv:
     ids = [int(x) for x in sys.argv[sys.argv.index('--ids') + 1].split(',')]
 if '--en' in sys.argv:
