@@ -14,3 +14,4 @@
 .sl-sim[data-sim=mh]:not(.is-light) .mh-no{color:#ff9b80}
 .sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-jump.is-ok,.sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-prop.is-ok{stroke:#5fd39a}
 .sl-sim[data-sim=mh]:not(.is-light) .m1-plot .mh-prop.is-ok{fill:#5fd39a}
+@media(max-width:560px){.sl-sim[data-sim=mh] .m1-plot .mh-cap{font-size:15px}}

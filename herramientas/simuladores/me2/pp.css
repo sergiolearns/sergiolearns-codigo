@@ -1,0 +1,11 @@
+/* SergioLearns — simulador «De la priori a la posteriori» (v104). Va detrás de me1.css (misma base, clases m1-*). */
+.sl-sim[data-sim=pp] .m1-plot .pp-prior{fill:none;stroke:var(--d-mu);stroke-width:2;stroke-dasharray:6 5}
+.sl-sim[data-sim=pp] .m1-plot .pp-lik{fill:none;stroke:#ff6b4a;stroke-width:1.5}
+.sl-sim[data-sim=pp] .m1-plot .pp-post{fill:none;stroke:var(--d-vio);stroke-width:3;stroke-linejoin:round}
+.sl-sim[data-sim=pp] .m1-plot .pp-area{fill:var(--d-vio);fill-opacity:.2}
+.sl-sim[data-sim=pp] .m1-plot .pp-bar{fill:var(--d-vio);fill-opacity:.55}
+.sl-sim[data-sim=pp] .m1-plot .pp-plug{fill:var(--d-card);stroke:#ff6b4a;stroke-width:2}
+.sl-sim[data-sim=pp] .m1-plot .pp-plugl{fill:none;stroke:#ff6b4a;stroke-width:1.6;stroke-dasharray:5 4}
+.sl-sim[data-sim=pp] .pp-bad{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,107,74,.12);font:500 13px/1.45 Inter,sans-serif;color:var(--d-tx)}
+.sl-sim[data-sim=pp] .pp-how{margin-bottom:8px}
+.sl-sim[data-sim=pp] .pp-model button{font-size:12px;padding:6px 6px}

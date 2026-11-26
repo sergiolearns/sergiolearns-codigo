@@ -17,7 +17,7 @@
     var m = S.mean(x), v = 0, i, k; for (i = 0; i < n; i++) v += (x[i] - m) * (x[i] - m);
     if (v <= 0) return NaN;
     var sum = 0, L = Math.min(100, n - 1);
-    for (k = 1; k <= L; k++) { var c = 0; for (i = 0; i + k < n; i++) c += (x[i] - m) * (x[i + k] - m); sum += c / v; }
+    for (k = 1; k <= L; k++) { var c = 0; for (i = 0; i + k < n; i++) c += (x[i] - m) * (x[i + k] - m); if (c <= 0) break; sum += c / v; }   // se corta en la primera autocorrelación no positiva
     return n / (1 + 2 * sum);
   }
   var TX = {
@@ -107,7 +107,7 @@
       if (L && L.prop > 0 && L.prop + 0.15 > hi) hi = Math.min(L.prop + 0.15, 4);
       hi = Math.min(hi, 4);
       var x0 = 46, x1 = 626, yb = 196, yt = 34, X = M.scale(0, hi, x0, x1), Y = M.scale(0, 4.2, yb, yt);
-      out += '<text x="' + x0 + '" y="16">' + esc(t.top) + '</text>';
+      out += '<text x="' + x0 + '" y="16" class="mh-cap">' + esc(t.top) + '</text>';
       // barras: por dónde ha pasado la cadena (densidad), cajas de 0,05
       if (n > 12) {
         var bw = 0.05, nb = Math.ceil(hi / bw), cnt = [], tot = 0; for (i = 0; i < nb; i++) cnt.push(0);
@@ -129,7 +129,7 @@
       // traza
       var W = Math.min(n, 400), a0 = n - W, ty0 = 372, ty1 = 248, lo2 = 0, hi2 = hi;
       var TXs = M.scale(0, Math.max(W - 1, 30), x0, x1), TY = M.scale(lo2, hi2, ty0, ty1), tp = [];
-      out += '<text x="' + x0 + '" y="236">' + esc(fill(t.bot, { n: W })) + '</text>';
+      out += '<text x="' + x0 + '" y="236" class="mh-cap">' + esc(fill(t.bot, { n: W })) + '</text>';
       out += '<line class="m1-ax" x1="' + x0 + '" x2="' + x1 + '" y1="' + ty0 + '" y2="' + ty0 + '"/><line class="m1-mu-l" x1="' + x0 + '" x2="' + x1 + '" y1="' + TY(MEAN).toFixed(1) + '" y2="' + TY(MEAN).toFixed(1) + '"/>';
       out += '<text class="m1-tl" x="' + (x0 - 6) + '" y="' + (TY(MEAN) + 4).toFixed(1) + '" text-anchor="end">' + num(MEAN, 2, en) + '</text><text class="m1-tl" x="' + (x0 - 6) + '" y="' + (ty1 + 4) + '" text-anchor="end">' + num(hi2, 1, en) + '</text>';
       for (i = 0; i < W; i++) { var yy = TY(Math.min(th[a0 + i], hi2)).toFixed(1); if (i) tp.push(TXs(i).toFixed(1) + ',' + tp[tp.length - 1].split(',')[1]); tp.push(TXs(i).toFixed(1) + ',' + yy); }

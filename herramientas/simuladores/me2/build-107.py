@@ -22,7 +22,7 @@ if '--en' in sys.argv:
 q = lambda x: "'" + x.replace('\\', '\\\\').replace("'", "\\'") + "'"
 INFO = [
     ('metropolis-paso-a-paso', 'metropolis-step-by-step', 'mh', ('metropolis', 'metropolis'), 'MCMC · R', 'metropolis',
-     ('Metropolis paso a paso', 'Metropolis step by step'),
+     ('Una cadena que dibuja la posteriori', 'A chain that draws the posterior'),
      ('Una cadena de Markov que dibuja una posteriori sin fórmula: propone un valor cercano, compara dos alturas y acepta o repite, con la traza, la tasa de aceptación y el tamaño efectivo según el tamaño del paso', 'A Markov chain that draws a posterior with no closed form: it proposes a nearby value, compares two heights and accepts or repeats, with the trace, the acceptance rate and the effective size depending on the step size'),
      ('--paso 0.25 --iter 1500', '--step 0.25 --iter 1500'),
      ('El simulador necesita JavaScript. Ejemplo: si la posteriori vale 2 en el valor actual y 0,8 en la propuesta, r = 0,8 / 2 = 0,40 y la propuesta se acepta con probabilidad 0,40; si se rechaza, la cadena apunta otra vez el valor actual.', 'The simulator needs JavaScript. Example: if the posterior is 2 at the current value and 0.8 at the proposal, r = 0.8 / 2 = 0.40 and the proposal is accepted with probability 0.40; if it is rejected, the chain writes the current value down again.')),
