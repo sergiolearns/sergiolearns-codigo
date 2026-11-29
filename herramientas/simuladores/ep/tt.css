@@ -1,0 +1,33 @@
+/* SergioLearns — simulador «Del TIN a la TAE» de EP (v144). Va detrás de me1.css (misma base, clases m1-*). Verde contable de EP. */
+.sl-sim[data-sim=tt]{--tt-g:#8FC79A;--tt-gf:rgba(143,199,154,.42);--tt-c:#FF8A70;--tt-cf:rgba(255,107,74,.5);--tt-s:#6E6A86}
+.sl-sim[data-sim=tt].is-light{--tt-g:#29472E;--tt-gf:#CFE0D1;--tt-c:#C93F22;--tt-cf:#FFC9BB;--tt-s:#B9B5CC}
+.sl-sim[data-sim=tt] .m1-plot .tt-h{font:600 12.5px Inter,sans-serif;fill:var(--d-tx)}
+.sl-sim[data-sim=tt] .m1-plot .tt-area{fill:var(--tt-gf);stroke:none}
+.sl-sim[data-sim=tt] .m1-plot .tt-line{fill:none;stroke:var(--tt-g);stroke-width:2.6;stroke-linejoin:round}
+.sl-sim[data-sim=tt] .m1-plot .tt-am{fill:var(--tt-gf);stroke:var(--tt-g);stroke-width:.8}
+.sl-sim[data-sim=tt] .m1-plot .tt-it{fill:var(--tt-cf);stroke:var(--tt-c);stroke-width:.8}
+.sl-sim[data-sim=tt] .m1-plot .tt-gs{fill:var(--tt-s);stroke:none}
+.sl-sim[data-sim=tt] .tt-tabw{margin-top:14px}
+.sl-sim[data-sim=tt] .tt-tabs{max-height:244px;overflow:auto;border:1px solid var(--d-ln);border-radius:12px;background:var(--d-card)}
+.sl-sim[data-sim=tt] .tt-tab{width:100%;border-collapse:collapse;font:500 12.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--d-tx);font-variant-numeric:tabular-nums}
+.sl-sim[data-sim=tt] .tt-tab th{position:sticky;top:0;background:var(--d-paper);font:600 11.5px Inter,sans-serif;color:var(--d-mu);text-align:right;padding:7px 10px;border-bottom:1px solid var(--d-ln)}
+.sl-sim[data-sim=tt] .tt-tab td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--d-ln2);white-space:nowrap}
+.sl-sim[data-sim=tt] .tt-tab th:first-child,.sl-sim[data-sim=tt] .tt-tab td:first-child{text-align:center}
+.sl-sim[data-sim=tt] .tt-tab .tt-c{color:var(--tt-c)}
+.sl-sim[data-sim=tt] .tt-tab .tt-g{color:var(--tt-g)}
+.sl-sim[data-sim=tt] .tt-tab tr.is-new td{background:var(--tt-gf)}
+.sl-sim[data-sim=tt] .tt-tab .tt-dots td{text-align:center;color:var(--d-mu)}
+.sl-sim[data-sim=tt] .tt-more{margin:6px 2px 0;font:500 12px Inter,sans-serif;color:var(--d-mu)}
+.sl-sim[data-sim=tt] .tt-dif{margin:10px 0 0;font:500 13px/1.5 Inter,sans-serif;color:var(--d-tx)}
+.sl-sim[data-sim=tt] .tt-ok{color:var(--tt-g)}
+.sl-sim[data-sim=tt] .tt-no{color:var(--tt-c)}
+.sl-sim[data-sim=tt] .tt-tae{color:var(--tt-c)}
+.sl-sim[data-sim=tt] .m1-kv .tt-sep{margin-top:10px;padding-top:8px;border-top:1px dashed var(--d-ln)}
+.sl-sim[data-sim=tt] .tt-bad{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,107,74,.12);font:500 13px/1.45 Inter,sans-serif;color:var(--d-tx)}
+.sl-sim[data-sim=tt] .tt-mode button,.sl-sim[data-sim=tt] .tt-apm button{font-size:12px;padding:6px 6px}
+.pm3-xpw .pm3-xp__ln{font-size:0!important}
+.pm3-xpw .pm3-xp__ln::after{content:"Py";font-size:11px}
+@media (prefers-reduced-motion:reduce){.sl-sim[data-sim=tt] .tt-tab tr.is-new td{background:none}}
+.sl-sim[data-sim=tt] .tt-adg[hidden]{display:none!important}
+.sl-sim[data-sim=tt] .m1-kv dd{white-space:nowrap}
+@media (max-width:560px){.sl-sim[data-sim=tt] .tt-tab th,.sl-sim[data-sim=tt] .tt-tab td{padding:5px 6px;font-size:11.5px}}
