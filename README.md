@@ -8,7 +8,7 @@ Cada archivo empieza con un comentario que dice de qué artículo sale, así que
 
 ## Qué hay dentro
 
-130 programas de Python, 92 de Java, 95 de C, 40 de Linux (bash), 51 de MIPS, 109 scripts de R, 110 scripts y funciones de MATLAB y 100 simuladores y comprobaciones en Python (3 de redes, 20 de sistemas operativos, 61 de computadores y 16 de empresa), en 114 temas y 9 bloques de intensivo, y 4 simulacros de examen práctico (IC2 en C, FP2 en Python y Java, FP1 en Python e IC1 en MIPS). En [`proyectos/escritorio/`](proyectos/escritorio) está el código completo de cada versión de El cuarto de Sergio (el cuarto en 3D de la web). En [`herramientas/entorno/`](herramientas/entorno) está el editor del entorno de programación de los simulacros de FP2. En [`herramientas/mips/`](herramientas/mips) están los colores y el autocompletado de MIPS para Notepad++ (`notepad++/MIPS-colores.xml` y `notepad++/autoCompletion/MIPS.xml`) y el programa de ejemplo de las guías de QtSpim (`ejemplos/suma.s`), de IC1. En [`herramientas/r/`](herramientas/r) están los dos scripts de las guías de R y RStudio de ME1 (comprobar que el portátil está listo para el examen y un script de prueba). En [`herramientas/mips/entorno/`](herramientas/mips/entorno) está el entorno MIPS de la web (editor + simulador con el núcleo de SPIM en WebAssembly, licencia BSD).
+130 programas de Python, 92 de Java, 95 de C, 40 de Linux (bash), 51 de MIPS, 109 scripts de R, 133 scripts y funciones de MATLAB y 100 simuladores y comprobaciones en Python (3 de redes, 20 de sistemas operativos, 61 de computadores y 16 de empresa), en 117 temas y 9 bloques de intensivo, y 4 simulacros de examen práctico (IC2 en C, FP2 en Python y Java, FP1 en Python e IC1 en MIPS). En [`proyectos/escritorio/`](proyectos/escritorio) está el código completo de cada versión de El cuarto de Sergio (el cuarto en 3D de la web). En [`herramientas/entorno/`](herramientas/entorno) está el editor del entorno de programación de los simulacros de FP2. En [`herramientas/mips/`](herramientas/mips) están los colores y el autocompletado de MIPS para Notepad++ (`notepad++/MIPS-colores.xml` y `notepad++/autoCompletion/MIPS.xml`) y el programa de ejemplo de las guías de QtSpim (`ejemplos/suma.s`), de IC1. En [`herramientas/r/`](herramientas/r) están los dos scripts de las guías de R y RStudio de ME1 (comprobar que el portátil está listo para el examen y un script de prueba). En [`herramientas/mips/entorno/`](herramientas/mips/entorno) está el entorno MIPS de la web (editor + simulador con el núcleo de SPIM en WebAssembly, licencia BSD).
 
 ### Python · FP1 / FP2
 
@@ -205,6 +205,16 @@ Los ficheros de datos de cada tema están en su carpeta `datos/` (los `.rdata` v
 
 Los scripts funcionan en MATLAB y en el [entorno de MATLAB de la web](https://sergiolearns.com/entornos/matlab/). Los tres simuladores de AG, [Gauss-Jordan paso a paso](https://sergiolearns.com/laboratorio/simuladores/gauss-jordan/), [Transformaciones en el plano](https://sergiolearns.com/laboratorio/simuladores/transformaciones-en-el-plano/) y [Plano complejo](https://sergiolearns.com/laboratorio/simuladores/plano-complejo/), tienen su código en [`herramientas/simuladores/ag/`](herramientas/simuladores/ag), y el intérprete del entorno de MATLAB, en [`herramientas/matlab/`](herramientas/matlab).
 
+### Matemáticas para la Computación · MC
+
+| Tema | Archivos | Artículos |
+|---|---|---|
+| Integral doble y en polares (sumas de columnas que se vuelven integral con `meshgrid`, integrales iteradas con `int` en los dos órdenes, `integral2` con límites que son funciones, regiones y sólidos con `plot` y `fsurf`, curvas polares con su derivada y áreas y volúmenes en polares) | [`matematicas/mc/integral-doble-y-polares/`](matematicas/mc/integral-doble-y-polares): [5 scripts](https://sergiolearns.com/integral-doble-y-polares-practica/), el de la teoría y [1 script de ejercicios](https://sergiolearns.com/integral-doble-y-polares-ejercicios/) | [Teoría](https://sergiolearns.com/integral-doble-y-polares/) · [Práctica](https://sergiolearns.com/integral-doble-y-polares-practica/) · [Ejercicios](https://sergiolearns.com/integral-doble-y-polares-ejercicios/) (7 de febrero de 2027) |
+| Ecuaciones diferenciales de primer orden (comprobar soluciones con `simplify`, familias de curvas, `dsolve` con su condición inicial, modelos exponenciales con `fzero`, campos de direcciones con `quiver`, homogéneas y exactas, y lineales comparadas con `ode45`) | [`matematicas/mc/ecuaciones-diferenciales/`](matematicas/mc/ecuaciones-diferenciales): [5 scripts](https://sergiolearns.com/ecuaciones-diferenciales-practica/), el de la teoría y [1 script de ejercicios](https://sergiolearns.com/ecuaciones-diferenciales-ejercicios/) | [Teoría](https://sergiolearns.com/ecuaciones-diferenciales/) · [Práctica](https://sergiolearns.com/ecuaciones-diferenciales-practica/) · [Ejercicios](https://sergiolearns.com/ecuaciones-diferenciales-ejercicios/) (8 de febrero de 2027) |
+| Taylor y series de potencias (polinomios de Taylor con `taylor` y su `'Order'`, el error punto a punto frente a la cota de Lagrange, el intervalo donde vale con `fzero`, sumas parciales con `cumsum`, el radio con `limit` y un seno de calculadora con `mod`) | [`matematicas/mc/taylor-y-series-de-potencias/`](matematicas/mc/taylor-y-series-de-potencias): [5 scripts](https://sergiolearns.com/taylor-y-series-de-potencias-practica/), el de la teoría y [1 script de ejercicios](https://sergiolearns.com/taylor-y-series-de-potencias-ejercicios/) | [Teoría](https://sergiolearns.com/taylor-y-series-de-potencias/) · [Práctica](https://sergiolearns.com/taylor-y-series-de-potencias-practica/) · [Ejercicios](https://sergiolearns.com/taylor-y-series-de-potencias-ejercicios/) (9 de febrero de 2027) |
+
+Los scripts funcionan en MATLAB y en el [entorno de MATLAB de la web](https://sergiolearns.com/entornos/matlab/), que hace el cálculo simbólico y numérico de MC; las gráficas también se pueden dibujar en [Roque, la graficadora](https://sergiolearns.com/entornos/roque/).
+
 ### Matemática Discreta · MD
 
 | Tema | Archivos | Artículos |
@@ -275,6 +285,7 @@ r/                    ← R desde cero e intensivo de programación en R (ME1)
 matlab/               ← intensivo de programación en MATLAB (AG)
 estadistica/          ← los temas de estadística de ME1, en R (programas y ejercicios)
 algebra/              ← los temas de Álgebra y Geometría (AG), en MATLAB (programas y ejercicios)
+matematicas/mc/       ← los temas de Matemáticas para la Computación (MC), en MATLAB (programas y ejercicios)
 
 proyectos/
 └── escritorio/
