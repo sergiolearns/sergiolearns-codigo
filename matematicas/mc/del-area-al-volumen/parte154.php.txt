@@ -1,0 +1,130 @@
+<?php
+$GLOBALS['sl_partes'][154] = [ 'front' => false, 'f' => function () {
+/**
+ * SergioLearns — simulador «Del área al volumen» de MC (v154, 30 nov 2026, conversación 4 de MC: temas 7 y 8).
+ * Es una ESCENA GUIADA de Roque (la graficadora, parte 159 del módulo 88): la página lleva [sl_roque]{"escena": {…}}[/sl_roque]
+ * con las sumas de Riemann que se afinan, el área entre dos curvas con sus cortes y el sólido de revolución por discos y arandelas.
+ * Aquí solo va su sitio en el laboratorio: el registro para sl6_info() (tarjeta, índice de simuladores, laboratorio de MC y portada),
+ * la animación de la tarjeta (sl6_mini) y la purga de su página cuando salen los temas 7 y 8 (la página los enlaza con [sl_si_hay]).
+ * Mientras SL_V154_PUBLICO sea false, solo lo ve el administrador con ?sl_v154=1 (cookie de 30 días; ?sl_v154=0 la quita).
+ * Fuente de la escena: 10-redes/github/sergiolearns-codigo/matematicas/mc/del-area-al-volumen/ (escena_t8.py). Sin emoticonos.
+ */
+if ( ! defined( 'SL_V154_PUBLICO' ) ) {
+	define( 'SL_V154_PUBLICO', false );   // vista previa hasta el «aplica» de Sergio
+}
+add_filter( 'litespeed_vary_cookies', function ( $l ) { $l[] = 'sl_v154'; return $l; } );
+if ( ! function_exists( 'sl_v154' ) ) {
+	function sl_v154() {
+		static $on = null;
+		if ( null !== $on ) {
+			return $on;
+		}
+		if ( ! function_exists( 'sl_v6' ) || ! sl_v6() ) {
+			return $on = false;
+		}
+		if ( SL_V154_PUBLICO ) {
+			return $on = true;
+		}
+		if ( ! did_action( 'init' ) || ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+		if ( isset( $_GET['sl_v154'] ) ) {
+			$v = ( '1' === $_GET['sl_v154'] );
+			if ( ! headers_sent() ) {
+				setcookie( 'sl_v154', $v ? '1' : '', $v ? time() + 30 * DAY_IN_SECONDS : time() - 3600, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+			}
+			return $on = $v;
+		}
+		return $on = ! empty( $_COOKIE['sl_v154'] );
+	}
+}
+add_action( 'init', 'sl_v154', 1 );
+/** Registro (por el slug ES de su página), con el formato de sl6_info(). */
+function sl154_info() {
+	return array(
+		'del-area-al-volumen' => array(
+			'cmd'  => array( 'del-area-al-volumen', 'area-to-volume' ),
+			'eng'  => 'Roque · 3D',
+			'ico'  => 'revolucion',
+			'd'    => array( 'Riemann, áreas y sólidos de revolución', 'Riemann, areas and solids of revolution' ),
+			'home' => array( 'Las sumas de Riemann que se afinan hasta la integral, el área entre dos curvas con sus cortes y el sólido que sale al girar la región, por discos y arandelas, en 3D', 'Riemann sums that refine into the integral, the area between two curves with their crossings and the solid you get by spinning the region, with discs and washers, in 3D' ),
+			'demo' => array( '--perfil "3 + x - x^2/12" --n 12', '--profile "3 + x - x^2/12" --n 12' ),
+			'sc'   => 'roque',
+		),
+	);
+}
+function sl154_en_slugs() {
+	return array( 'del-area-al-volumen' => 'from-area-to-volume' );
+}
+// Vista previa: el administrador ve la página privada en el índice, el laboratorio de MC, el menú y la portada.
+add_filter( 'sl4_lab_preview', function ( $v ) {
+	return $v || ( sl_v154() && ! SL_V154_PUBLICO && current_user_can( 'edit_pages' ) );
+} );
+// Cuando se publica un tema que la página enlaza (7 u 8 de MC, teoría), se purga la página del simulador.
+add_action( 'transition_post_status', function ( $new, $old, $post ) {
+	if ( 'publish' !== $new || 'publish' === $old || 'post' !== $post->post_type ) {
+		return;
+	}
+	$es = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $post->ID, 'es' ) : (int) $post->ID;
+	$sl = get_post_field( 'post_name', $es ? $es : $post->ID );
+	if ( ! in_array( $sl, array( 'integrales-y-tecnicas-de-integracion', 'integral-definida-areas-y-volumenes', 'integral-definida-areas-y-volumenes-practica', 'integral-definida-areas-y-volumenes-ejercicios' ), true ) ) {
+		return;
+	}
+	$es_pg = get_page_by_path( 'laboratorio/simuladores/del-area-al-volumen', OBJECT, 'page' );
+	if ( ! $es_pg ) {
+		return;
+	}
+	do_action( 'litespeed_purge_post', $es_pg->ID );
+	$en_id = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $es_pg->ID, 'en' ) : 0;
+	if ( $en_id ) {
+		do_action( 'litespeed_purge_post', $en_id );
+	}
+}, 10, 3 );
+
+/* ------------------------------------------------------------------ animación de su tarjeta (la pide sl6_mini) */
+function sl154_mini( $slug ) {
+	if ( ! sl_v154() || ! function_exists( 'sl19_tl' ) || ! function_exists( 'sl19_tx' ) ) {
+		return '';
+	}
+	if ( 'del-area-al-volumen' !== $slug && 'from-area-to-volume' !== $slug ) {
+		return '';
+	}
+	// El perfil del jarrón (f(x) = 3 + x − x²/12, de 0 a 12) se dibuja sobre el eje; salen seis rectángulos de Riemann que crecen
+	// desde el eje; después su reflejo punteado y tres rodajas (elipses) que lo convierten en un sólido; al final, el volumen.
+	$en = function_exists( 'sl19_en' ) && sl19_en();
+	$X  = function ( $x ) {
+		return round( 12 + $x * 13, 1 );
+	};
+	$Y  = function ( $y ) {
+		return round( 52 - $y * 6, 1 );
+	};
+	$f  = function ( $x ) {
+		return 3 + $x - $x * $x / 12;
+	};
+	$d  = '';
+	$dm = '';
+	foreach ( range( 0, 48 ) as $j ) {
+		$x   = $j * 12 / 48;
+		$d  .= ( $j ? 'L' : 'M' ) . $X( $x ) . ' ' . $Y( $f( $x ) );
+		$dm .= ( $j ? 'L' : 'M' ) . $X( $x ) . ' ' . $Y( -$f( $x ) );
+	}
+	$it   = array( array( 'm' => '<line x1="6" y1="52" x2="172" y2="52" stroke="#3A3554"/>', 'a' => 1, 'b' => 92 ) );
+	$it[] = array( 'm' => '<path d="' . $d . '" fill="none" stroke="#FF6B4A" stroke-width="2.4" pathLength="100"/>', 'a' => 2, 'b' => 92, 'dr' => 1 );
+	foreach ( range( 0, 5 ) as $k ) {
+		$x0   = $k * 2;
+		$h    = $f( $x0 + 1 );
+		$it[] = array( 'm' => '<rect x="' . $X( $x0 ) . '" y="' . $Y( $h ) . '" width="' . round( 2 * 13 - 1, 1 ) . '" height="' . round( $h * 6, 1 ) . '" rx="1.5" fill="#A99EF5" fill-opacity=".35" stroke="#A99EF5" stroke-width="1"/>', 'a' => 14 + $k * 3, 'b' => 44, 'gy' => 1 );
+	}
+	$it[] = array( 'm' => '<path d="' . $dm . '" fill="none" stroke="#FF6B4A" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 3"/>', 'a' => 48, 'b' => 92 );
+	foreach ( array( 2, 6, 10 ) as $k => $x ) {
+		$r    = $f( $x ) * 6;
+		$it[] = array( 'm' => '<ellipse cx="' . $X( $x ) . '" cy="52" rx="4" ry="' . round( $r, 1 ) . '" fill="#A99EF5" fill-opacity=".18" stroke="#A99EF5" stroke-width="1.4"/>', 'a' => 52 + $k * 4, 'b' => 92 );
+	}
+	$it[] = array( 'm' => sl19_tx( 186, 30, array( array( $en ? 'area' : 'área', '#C9C5DC' ) ), 10 ), 'a' => 14, 'b' => 44 );
+	$it[] = array( 'm' => sl19_tx( 186, 48, array( array( 'S₁₂ → 60', '#E8E6F5' ) ), 12, 600 ), 'a' => 30, 'b' => 44 );
+	$it[] = array( 'm' => sl19_tx( 186, 30, array( array( $en ? 'volume' : 'volumen', '#C9C5DC' ) ), 10 ), 'a' => 50, 'b' => 92 );
+	$it[] = array( 'm' => sl19_tx( 186, 48, array( array( 'π ∫ f² dx', '#E8E6F5' ) ), 12, 600 ), 'a' => 56, 'b' => 92 );
+	$it[] = array( 'm' => sl19_tx( 186, 68, array( array( $en ? '≈ 972.6' : '≈ 972,6', '#FF9B80' ) ), 13, 700 ), 'a' => 64, 'b' => 92 );
+	return sl19_tl( 'm154', $it, 250 );
+}
+} ];
