@@ -8,7 +8,7 @@ Cada archivo empieza con un comentario que dice de qué artículo sale, así que
 
 ## Qué hay dentro
 
-130 programas de Python, 92 de Java, 95 de C, 40 de Linux (bash), 51 de MIPS, 109 scripts de R, 161 scripts y funciones de MATLAB y 100 simuladores y comprobaciones en Python (3 de redes, 20 de sistemas operativos, 61 de computadores y 16 de empresa), en 121 temas y 9 bloques de intensivo, y 4 simulacros de examen práctico (IC2 en C, FP2 en Python y Java, FP1 en Python e IC1 en MIPS). En [`proyectos/escritorio/`](proyectos/escritorio) está el código completo de cada versión de El cuarto de Sergio (el cuarto en 3D de la web). En [`herramientas/entorno/`](herramientas/entorno) está el editor del entorno de programación de los simulacros de FP2. En [`herramientas/mips/`](herramientas/mips) están los colores y el autocompletado de MIPS para Notepad++ (`notepad++/MIPS-colores.xml` y `notepad++/autoCompletion/MIPS.xml`) y el programa de ejemplo de las guías de QtSpim (`ejemplos/suma.s`), de IC1. En [`herramientas/r/`](herramientas/r) están los dos scripts de las guías de R y RStudio de ME1 (comprobar que el portátil está listo para el examen y un script de prueba). En [`herramientas/mips/entorno/`](herramientas/mips/entorno) está el entorno MIPS de la web (editor + simulador con el núcleo de SPIM en WebAssembly, licencia BSD).
+130 programas de Python, 92 de Java, 95 de C, 40 de Linux (bash), 51 de MIPS, 109 scripts de R, 161 scripts y funciones de MATLAB y 100 simuladores y comprobaciones en Python (3 de redes, 20 de sistemas operativos, 61 de computadores y 16 de empresa), en 121 temas y 9 bloques de intensivo, y 4 simulacros de examen práctico (IC2 en C, FP2 en Python y Java, FP1 en Python e IC1 en MIPS). En [`proyectos/escritorio/`](proyectos/escritorio) está el código completo de cada versión de El cuarto de Sergio (el cuarto en 3D de la web). En [`proyectos/gofio/`](proyectos/gofio) hay un README por versión de Gofio (mi app de gimnasio con ciencia detrás) que enlaza al commit exacto de su capítulo en [github.com/sergiolearns/gofio](https://github.com/sergiolearns/gofio). En [`herramientas/entorno/`](herramientas/entorno) está el editor del entorno de programación de los simulacros de FP2. En [`herramientas/mips/`](herramientas/mips) están los colores y el autocompletado de MIPS para Notepad++ (`notepad++/MIPS-colores.xml` y `notepad++/autoCompletion/MIPS.xml`) y el programa de ejemplo de las guías de QtSpim (`ejemplos/suma.s`), de IC1. En [`herramientas/r/`](herramientas/r) están los dos scripts de las guías de R y RStudio de ME1 (comprobar que el portátil está listo para el examen y un script de prueba). En [`herramientas/mips/entorno/`](herramientas/mips/entorno) está el entorno MIPS de la web (editor + simulador con el núcleo de SPIM en WebAssembly, licencia BSD).
 
 ### Python · FP1 / FP2
 
@@ -249,6 +249,7 @@ Las comprobaciones funcionan con Python 3 y en el [entorno de Python de la web](
 | Proyecto | Versiones | Artículos |
 |---|---|---|
 | El cuarto de Sergio: mi cuarto en 3D dentro de la web, que se recorre y se juega (three.js, máquina de estados, muelles, caminar con A*, Pointer Lock, paisaje con la hora real de Canarias) | [`proyectos/escritorio/`](proyectos/escritorio): 7 versiones, de [v0.1](proyectos/escritorio/v0.1) (un archivo) y [v0.2](proyectos/escritorio/v0.2) (12 módulos) a [v0.2.1](proyectos/escritorio/v0.2.1), [v0.2.2](proyectos/escritorio/v0.2.2), [v0.2.3](proyectos/escritorio/v0.2.3), [v0.2.4](proyectos/escritorio/v0.2.4) y [v0.2.5](proyectos/escritorio/v0.2.5) (la última, 15 módulos) | [Memoria](https://sergiolearns.com/el-cuarto-de-sergio/) · [1. La idea](https://sergiolearns.com/el-cuarto-de-sergio-la-idea/) · [2. v0.1](https://sergiolearns.com/el-cuarto-de-sergio-v0-1-prototipo-3d/) · [3. v0.2](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-interaccion-sin-botones/) · [4. v0.2.x](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-x-recorrer-y-jugar/) (diciembre de 2026) |
+| Gofio: mi app de gimnasio gratis y con ciencia detrás (libro de reglas con estudios, semana flexible, cerebro con pruebas en node, IndexedDB, sin conexión) | [`proyectos/gofio/`](proyectos/gofio): [v0.0](proyectos/gofio/v0.0) (el script de las tablas del capítulo 1) y [v0.1](proyectos/gofio/v0.1) (enlaza a los commits de la app) | [Memoria](https://sergiolearns.com/gofio/) · [1. El libro de reglas](https://sergiolearns.com/gofio-el-libro-de-reglas/) · [2. Buscando la identidad](https://sergiolearns.com/gofio-buscando-la-identidad/) · [3. Retomar](https://sergiolearns.com/gofio-retomar/) (7 de diciembre de 2026) |
 
 ## Cómo ejecutarlos
 
@@ -294,8 +295,10 @@ algebra/              ← los temas de Álgebra y Geometría (AG), en MATLAB (pr
 matematicas/mc/       ← los temas de Matemáticas para la Computación (MC), en MATLAB (programas y ejercicios)
 
 proyectos/
-└── escritorio/
-    └── vX.Y/         ← el código completo de cada versión de El cuarto de Sergio
+├── escritorio/
+│   └── vX.Y/         ← el código completo de cada versión de El cuarto de Sergio
+└── gofio/
+    └── vX.Y/         ← un README por versión de Gofio, con el enlace a su commit
 ```
 
 Un consejo: intenta resolver el ejercicio en la web antes de mirar la solución aquí. Se aprende el doble.
