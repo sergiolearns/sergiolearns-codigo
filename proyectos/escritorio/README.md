@@ -15,9 +15,13 @@ Mi cuarto en 3D, en primera persona, dentro de [sergiolearns.com](https://sergio
 | v0.2.3 | El cuarto limpio: rendimiento (escala adaptativa), ocho fallos, espejo, mesita y el nombre «El cuarto de Sergio» | [`v0.2.3/`](v0.2.3) (14 módulos) | [Capítulo 4](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-x-recorrer-y-jugar/) |
 | v0.2.4 | Controles de juego (Pointer Lock), «Caza de bugs», la caja fuerte, el móvil con apps y la muestra de calidad final | [`v0.2.4/`](v0.2.4) (15 módulos + `calidad-final/`) | [Capítulo 4](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-x-recorrer-y-jugar/) |
 | v0.2.5 | Pulido con peso: `trayecto()` y la curva «peso», «Caza de bugs» con el código de 1º y los textos de la biblia del cuarto | [`v0.2.5/`](v0.2.5) (15 módulos) | [Capítulo 4](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-x-recorrer-y-jugar/) |
+| v0.2.6 | Un solo modo de jugar (solo con teclado; el ratón como las flechas), agacharse, las fases de cada objeto, el contorno y los interruptores | [`v0.2.6/`](v0.2.6) (15 módulos) | [Capítulo 5](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-6-v0-2-7/) |
+| v0.2.7 | Mi cuarto de verdad: el plano en una tabla que se comprueba sola, la entrada, el espejo y asomarse debajo de la cama (con la v0.2.7.1 y la v0.2.7.2) | [`v0.2.7/`](v0.2.7) (15 módulos) | [Capítulo 5](https://sergiolearns.com/el-cuarto-de-sergio-v0-2-6-v0-2-7/) |
 
 El capítulo 1 ([la idea](https://sergiolearns.com/el-cuarto-de-sergio-la-idea/)) no tiene código. El capítulo 4 ([English](https://sergiolearns.com/en/sergios-room-v0-2-x-walk-and-play/)) cuenta de la v0.2.1 a la v0.2.5 y está programado para diciembre de 2026.
 
 ## Cómo abrirlo
 
 Descarga el `escritorio-3d.html` de la versión que quieras y ábrelo con doble clic en el navegador. La primera vez necesita internet: three.js y las fuentes se cargan de la red.
+
+Desde el 5 dic 2026 el proyecto sigue como un juego aparte, **Ofira** (ofira.sergiolearns.com), con su propio repositorio. Los capítulos 6 y 7 cuentan el cambio.
